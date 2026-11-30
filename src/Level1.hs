@@ -66,11 +66,18 @@ bossBoss au db uid = do
 data Point a = Point a a
   deriving (Show, Eq)
 
-todoImpl ''Functor ''Point
+instance Functor Point where
+  fmap f (Point x y) = Point (f x) (f y)
 
-todoImpl ''Applicative ''Point
+instance Applicative Point where
+  pure x = Point x x
+  Point f g <*> Point x y = Point (f x) (g y)
 
-todoImpl ''Monad ''Point
+instance Monad Point where
+  Point x y >>= k =
+    let Point x1 _ = k x
+        Point _ y2 = k y
+    in Point x1 y2
 
 
 -- 1.3. Выразите (>>=) через join и (<$>), а join — через (>>=).
