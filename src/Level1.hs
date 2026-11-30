@@ -39,7 +39,13 @@ hasAuth = Set.member
 type UserDb = Map UserId User
 
 bossBoss :: Auth -> UserDb -> UserId -> Maybe User
-bossBoss = todo "bossBoss"
+bossBoss au db uid = do
+                        guard (hasAuth uid au)
+                        employee <- Map.lookup uid db
+                        bossid <- userBoss employee
+                        boss2 <- Map.lookup bossid db
+                        boss2id <- userBoss boss2
+                        Map.lookup boss2id db
 
 
 -- 1.2. Монада Point.
