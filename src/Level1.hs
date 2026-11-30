@@ -101,4 +101,7 @@ join' mma = mma >>= id
 -- dubEven [3, 0, -2, 5] == [3, 0, 0, -2, -2, 5]
 
 dubEven :: [Int] -> [Int]
-dubEven = todo "dubEven"
+dubEven xs = xs >>= \x -> 
+  if even x 
+    then [x, x]
+    else [x]
